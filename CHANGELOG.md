@@ -1,5 +1,9 @@
 # Changelog
 
+## [50.0.6] (2026-12-01)
+
+Update for Patch 7.58 HotFix 1.
+
 ## [50.0.5] (2026-11-23)
 
 ### Enhanced Login/Logout
@@ -2802,7 +2806,8 @@ Refreshes the material list and recipe tree when you've crafted or gathered an i
 
 Opens duty finder for the duty you clicked on in the Wondrous Tails Journal.
 
-[unreleased]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.5...main
+[unreleased]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.6...main
+[50.0.6]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.5...v50.0.6
 [50.0.5]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.4...v50.0.5
 [50.0.4]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.3...v50.0.4
 [50.0.3]: https://github.com/Haselnussbomber/HaselTweaks/compare/v50.0.2...v50.0.3
