@@ -37,7 +37,7 @@ public unsafe class BgraImage(ComPtr<IWICBitmap> bitmap) : IDisposable
 
     public static BgraImage FromTexture2D(ID3D11Texture2D* texture)
     {
-        var device = (ID3D11Device*)ServiceLocator.GetService<IUiBuilder>()!.DeviceHandle;
+        var device = (ID3D11Device*)ServiceProvider.GetService<IUiBuilder>()!.DeviceHandle;
 
         D3D11_TEXTURE2D_DESC desc;
         texture->GetDesc(&desc);
