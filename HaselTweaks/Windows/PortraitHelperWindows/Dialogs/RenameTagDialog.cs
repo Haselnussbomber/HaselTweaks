@@ -10,8 +10,9 @@ public partial class RenameTagDialog : ConfirmationDialog
     private readonly TextService _textService;
 
     private ConfirmationButton _saveButton;
-    private SavedPresetTag? _tag = null;
+    private SavedPresetTag? _tag;
     private string? _name;
+    private bool _focusInput;
 
     [AutoPostConstruct]
     public void Initialize()
@@ -26,6 +27,7 @@ public partial class RenameTagDialog : ConfirmationDialog
     {
         _tag = tag;
         _name = tag.Name;
+        _focusInput = true;
         Show();
     }
 
@@ -34,6 +36,7 @@ public partial class RenameTagDialog : ConfirmationDialog
         Hide();
         _tag = null;
         _name = null;
+        _focusInput = false;
     }
 
     public override bool DrawCondition()
@@ -44,6 +47,12 @@ public partial class RenameTagDialog : ConfirmationDialog
         ImGui.Text(_textService.Translate("PortraitHelperWindows.RenameTagDialog.Name.Label", _tag!.Name));
 
         ImGui.Spacing();
+
+        if (_focusInput)
+        {
+            ImGui.SetKeyboardFocusHere();
+            _focusInput = false;
+        }
 
         var name = _name ?? string.Empty;
         ImGui.InputText("##TagName", ref name, 30);

@@ -9,6 +9,7 @@ public partial class CreateTagDialog : ConfirmationDialog
     private readonly TextService _textService;
     private ConfirmationButton _saveButton;
     private string _name = string.Empty;
+    private bool _focusInput;
 
     [AutoPostConstruct]
     private void Initialize()
@@ -22,6 +23,7 @@ public partial class CreateTagDialog : ConfirmationDialog
     public void Open()
     {
         _name = string.Empty;
+        _focusInput = true;
         Show();
     }
 
@@ -29,6 +31,7 @@ public partial class CreateTagDialog : ConfirmationDialog
     {
         Hide();
         _name = string.Empty;
+        _focusInput = false;
     }
 
     public override bool DrawCondition()
@@ -39,6 +42,12 @@ public partial class CreateTagDialog : ConfirmationDialog
         ImGui.Text(_textService.Translate("PortraitHelperWindows.CreateTagDialog.Name.Label"));
 
         ImGui.Spacing();
+
+        if (_focusInput)
+        {
+            ImGui.SetKeyboardFocusHere();
+            _focusInput = false;
+        }
 
         ImGui.InputText("##TagName", ref _name, 30);
 
