@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Portrait Helper
+
+- **Updated:** Text inputs when creating or renaming a tag are now automatically focused when the dialog opens.
+
 ## [50.0.6] (2026-12-01)
 
 Update for Patch 7.58 HotFix 1.
