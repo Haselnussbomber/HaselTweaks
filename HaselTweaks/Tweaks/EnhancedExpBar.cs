@@ -1,10 +1,12 @@
 using System.Threading.Tasks;
 using Dalamud.Game.Text.Evaluator;
+using Dalamud.Utility;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.MJI;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
+using Lumina.Excel;
 using TerritoryIntendedUse = FFXIVClientStructs.FFXIV.Client.Enums.TerritoryIntendedUse;
 
 namespace HaselTweaks.Tweaks;
@@ -23,9 +25,12 @@ public unsafe partial class EnhancedExpBar : ConfigurableTweak<EnhancedExpBarCon
     private byte _colorMultiplyRed = 100;
     private byte _colorMultiplyGreen = 100;
     private byte _colorMultiplyBlue = 100;
+    private IDebouncer? _debouncedTriggerReset;
 
     public override ValueTask OnEnable()
     {
+        _debouncedTriggerReset = _framework.CreateDebouncer(TimeSpan.FromMilliseconds(200), TriggerReset);
+
         return new ValueTask(_framework.Run(() =>
         {
             _disposables = [
@@ -50,14 +55,20 @@ public unsafe partial class EnhancedExpBar : ConfigurableTweak<EnhancedExpBarCon
 
             if (Status is TweakStatus.Enabled)
                 TriggerReset();
+
+            _debouncedTriggerReset?.Dispose();
+            _debouncedTriggerReset = null;
         }));
     }
 
     private void OnLeavePvP()
-        => TriggerReset();
+        => _debouncedTriggerReset?.Debounce();
 
     private void OnTerritoryChanged(uint territoryType)
-        => TriggerReset();
+        => _debouncedTriggerReset?.Debounce();
+
+    private void OnUnlock(RowRef rowRef)
+        => _debouncedTriggerReset?.Debounce();
 
     private void UpdateExpDetour(AgentHUD* thisPtr, NumberArrayData* expNumberArray, StringArrayData* expStringArray, StringArrayData* characterStringArray)
     {
