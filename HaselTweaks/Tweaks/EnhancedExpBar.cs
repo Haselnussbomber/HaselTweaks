@@ -20,6 +20,7 @@ public unsafe partial class EnhancedExpBar : ConfigurableTweak<EnhancedExpBarCon
     private readonly TextService _textService;
     private readonly ExcelService _excelService;
     private readonly IFramework _framework;
+    private readonly IUnlockState _unlockState;
 
     private Hook<AgentHUD.Delegates.UpdateExp>? _updateExpHook;
     private byte _colorMultiplyRed = 100;
@@ -41,6 +42,7 @@ public unsafe partial class EnhancedExpBar : ConfigurableTweak<EnhancedExpBarCon
                 _addonLifecycle.OnPostRequestedUpdate(OnAddonExpPostRequestedUpdate, "_Exp"),
                 _clientState.OnLeavePvP(OnLeavePvP),
                 _clientState.OnTerritoryChanged(OnTerritoryChanged),
+                _unlockState.OnUnlock(OnUnlock)
             ];
 
             TriggerReset();
